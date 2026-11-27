@@ -32,6 +32,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Add original version for comparison
+        uses: actions/checkout@v4
+        with:
+          ref: 15df6e5
+          path: first-version
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
