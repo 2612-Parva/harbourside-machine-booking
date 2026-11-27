@@ -274,34 +274,6 @@ test("lapsed member is blocked even with a machine sign-off", () => {
   assert.ok(issueCodes(result).includes("membership_inactive"));
 });
 
-test("waitlisted member receives their recorded training next step", () => {
-  const current = state();
-  const rosa = current.members.find((member) => member.name === "Rosa Boutilier");
-  assert.ok(rosa);
-  const result = evaluateBooking(
-    current,
-    request({
-      memberId: rosa.id,
-      laserAttended: true,
-      laserMaterial: true,
-    }),
-  );
-  const signoffIssue = result.issues.find((item) => item.code === "signoff_required");
-  assert.match(signoffIssue.nextStep, /already on Theo's.*waitlist/i);
-});
-
-test("current whiteboard booking blocks the same machine and time", () => {
-  const result = evaluateBooking(
-    state(),
-    request({
-      date: "2026-11-28",
-      startTime: "10:30",
-      durationMinutes: 60,
-    }),
-  );
-  assert.ok(issueCodes(result).includes("machine_conflict"));
-});
-
 test("printer A and printer B are separate bookable assets", () => {
   const current = state();
   const result = evaluateBooking(
@@ -321,7 +293,8 @@ test("printer A and printer B are separate bookable assets", () => {
 test("practice dataset is complete and excludes raw identity fields", () => {
   assert.equal(seed.members.length, 156);
   assert.equal(seed.signoffHistory.length, 236);
-  assert.equal(seed.bookings.filter((booking) => booking.locked).length, 14);
+  assert.equal(seed.bookings.length, 0);
   assert.ok(seed.members.every((member) => !("email" in member)));
   assert.ok(seed.members.every((member) => !("memberNumber" in member)));
+  assert.ok(seed.members.every((member) => !("waitlist" in member)));
 });

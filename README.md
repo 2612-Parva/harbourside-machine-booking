@@ -42,23 +42,23 @@ node --test harbourside-booking/tests/*.test.mjs
 
 The tests cover approved and blocked bookings, the after-6 PM buddy rule, self-selection, overlapping buddy bookings, youth rules, daily limits, machine conflicts, orientation, maintenance, aliases, changed CSV columns, unsafe signers, and the supplied typed binder.
 
-The current suite contains **26 automated tests**.
+The current suite contains **24 automated tests**.
 
 ## Friday practice records
 
-The generated dataset combines all seven supplied sources:
+The generated dataset uses only records received through the builder's own process:
 
 - 156 membership records;
 - 236 safely matched sign-offs from the typed and newer binder pages;
-- 31 training-waitlist rows;
-- 14 active bookings transcribed from this week's whiteboard;
 - the posted rules and incident evidence used for rule decisions.
 
 Three ambiguous or incomplete sign-off rows remain in Needs check instead of being assigned to a member.
 
+The training waitlist and current whiteboard bookings are deliberately excluded. Booking conflicts are still checked between bookings created during the live test.
+
 Raw email addresses, phone numbers and member numbers are not included in the deployed dataset. The build stores a SHA-256 identity hash and the minimum derived rule fields. This is data minimisation for the permitted Friday practice test, not production authentication.
 
-To rebuild locally after reviewing the seven source files:
+To rebuild locally after reviewing the approved source files:
 
 ```powershell
 npm run build:data
@@ -84,7 +84,7 @@ These are safe test decisions, not proof of board or insurance approval. Update 
 
 ## Dynamic data handling
 
-The member rules are not hardcoded to three expected outcomes. The tool matches all three supplied identity fields, then evaluates membership status, machine, date, time, duration, current whiteboard bookings, age category, orientation, sign-offs, waitlist, buddy, safety confirmations, and machine availability.
+The member rules are not hardcoded to three expected outcomes. The tool matches all three supplied identity fields, then evaluates membership status, machine, date, time, duration, bookings created in the test, age category, orientation, sign-offs, buddy, safety confirmations, and machine availability.
 
 The separate staff page supports:
 
@@ -122,7 +122,7 @@ Use **Reset Friday test** before sharing the link. The staff page can export the
 ## What the tool can do
 
 - Match name, member number and email against the approved practice records.
-- Check active membership, orientation, youth status, sign-off, waitlist, booking limits, current bookings and machine status.
+- Check active membership, orientation, youth status, sign-off, booking limits, test-session bookings and machine status.
 - Require an eligible buddy for a laser booking that overlaps time after 6 PM.
 - Prevent a member from selecting themselves as a buddy.
 - Show clear reasons and next steps for blocked requests.

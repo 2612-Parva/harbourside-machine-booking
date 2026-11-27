@@ -5,6 +5,8 @@ import {
   PRACTICE_SIGNOFF_HISTORY,
 } from "./practice-data.js";
 
+export const DATA_VERSION = 3;
+
 function toLocalDateInput(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -24,7 +26,7 @@ export function todayDate() {
 
 export function createInitialState() {
   return {
-    version: 2,
+    version: DATA_VERSION,
     currentMemberId: null,
     members: structuredClone(PRACTICE_MEMBERS),
     machines: {

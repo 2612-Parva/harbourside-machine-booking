@@ -9,10 +9,11 @@ This is a test-only booking tool. The Friday instructions permit Harbourside's s
 The generated public test contains the minimum derived practice fields needed for rule checks:
 
 - member name, active/lapsed status and adult/youth category;
-- orientation status, machine sign-offs and training-waitlist entries;
-- current whiteboard bookings;
+- orientation status and machine sign-offs;
 - a one-way hash made from the supplied name, member number and email;
 - local test bookings, buddy selections, check-in status, timing and decision evidence.
+
+The training waitlist and current whiteboard records are not included.
 
 Raw email addresses, phone numbers and member numbers are not included in the generated website data or saved in local storage. The three identity fields entered on screen are matched in memory and are not written to the activity log. Browser autofill is controlled by the tester's browser.
 

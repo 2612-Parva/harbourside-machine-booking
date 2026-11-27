@@ -16,13 +16,6 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-06-25",
-        "notes": ""
-      }
     ]
   },
   {
@@ -36,8 +29,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-619d04dd3d70dc4e",
@@ -50,8 +42,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-af87f1818640a1aa",
@@ -67,8 +58,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-055e65e40a04d872",
@@ -85,8 +75,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-203689ceb6ce6c8b",
@@ -102,8 +91,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-ef1c41d8d4d6a56f",
@@ -118,13 +106,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-06-17",
-        "notes": "can't do Saturday mornings till Dec"
-      }
     ]
   },
   {
@@ -141,8 +122,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-ffffb46fe3e0860b",
@@ -159,8 +139,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-fcf90950415a83a3",
@@ -175,8 +154,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-9cbe80640855a5e4",
@@ -189,8 +167,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-ed9a5b8728dc8718",
@@ -207,8 +184,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-955f786588e29fae",
@@ -224,8 +200,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-529a3a0ed6c47ed4",
@@ -243,8 +218,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-aec0e28a2e83d25c",
@@ -260,8 +234,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-839a04c7daf3841c",
@@ -276,13 +249,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": [
-      {
-        "machineId": "table-saw",
-        "dateAdded": "2026-08-26",
-        "notes": ""
-      }
     ]
   },
   {
@@ -299,8 +265,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-6947cd1f927b64c2",
@@ -313,8 +278,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-c02bd37042efd1ff",
@@ -330,8 +294,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-1862c189d7f97743",
@@ -346,8 +309,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-88177aebcfdf6a75",
@@ -362,8 +324,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-40fd7ec780e3b117",
@@ -380,8 +341,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-37e713ef26c844f4",
@@ -397,13 +357,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-08-17",
-        "notes": ""
-      }
     ]
   },
   {
@@ -419,8 +372,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-e0a381c49aff63a8",
@@ -435,18 +387,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "cnc",
-        "dateAdded": "2026-07-09",
-        "notes": "can't do Saturday mornings till Dec"
-      },
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-08-10",
-        "notes": ""
-      }
     ]
   },
   {
@@ -462,8 +402,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-5a5529a7cda6a6bb",
@@ -476,8 +415,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-13d65b54512bc7f6",
@@ -492,8 +430,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-f37a7a2801a74a04",
@@ -508,8 +445,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-f2555660864bdace",
@@ -525,8 +461,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-07d033bf826b9ea3",
@@ -542,8 +477,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-d29badcdf5418a5a",
@@ -558,8 +492,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-3b6cfe3586955964",
@@ -575,13 +508,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "laser"
-    ],
-    "waitlist": [
-      {
-        "machineId": "table-saw",
-        "dateAdded": "2026-05-06",
-        "notes": "can't do Saturday mornings till Dec"
-      }
     ]
   },
   {
@@ -598,8 +524,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-6868283d641c5a1c",
@@ -614,13 +539,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-09-24",
-        "notes": ""
-      }
     ]
   },
   {
@@ -637,8 +555,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-038e5c2a3b732df7",
@@ -654,8 +571,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-1e1fcbbdf22ddd1b",
@@ -670,8 +586,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-67e443de83f9dbc9",
@@ -688,8 +603,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-04e7d6b9ef5f97c5",
@@ -706,8 +620,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-e9ec41c9a3cd5319",
@@ -720,8 +633,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-7baf26948a4ba33f",
@@ -736,8 +648,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-a6091125836abe32",
@@ -753,13 +664,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-09-14",
-        "notes": ""
-      }
     ]
   },
   {
@@ -775,8 +679,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-3eebc622a66da0fd",
@@ -792,8 +695,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-0fbf5c7b05c63ffa",
@@ -808,13 +710,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": [
-      {
-        "machineId": "cnc",
-        "dateAdded": "2026-07-19",
-        "notes": "away for the Oct session"
-      }
     ]
   },
   {
@@ -831,8 +726,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-53d127f076a774d5",
@@ -847,8 +741,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-84fabe0c8770167d",
@@ -865,8 +758,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-e5241325846f86e1",
@@ -882,13 +774,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "cnc",
-        "dateAdded": "2026-06-11",
-        "notes": "away for the Oct session"
-      }
     ]
   },
   {
@@ -905,8 +790,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-749293e7457583a2",
@@ -923,8 +807,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-c4126d7245bc9909",
@@ -939,8 +822,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-7b7ccc193ed53756",
@@ -955,8 +837,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-cf9d2282f095cbc6",
@@ -973,8 +854,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-db4c110821ecbc35",
@@ -990,8 +870,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-1e91e76ac5734877",
@@ -1007,13 +886,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-06-29",
-        "notes": "away for the Oct session"
-      }
     ]
   },
   {
@@ -1029,8 +901,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-878c31b3abdfd9ab",
@@ -1045,8 +916,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-2454f404eba9e553",
@@ -1063,8 +933,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-84ba5d1895bf1070",
@@ -1082,8 +951,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-147b6ad9c5235437",
@@ -1098,8 +966,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-e2cdbca722e4175f",
@@ -1115,8 +982,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-79a05cf0601478c0",
@@ -1132,8 +998,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-4f91edb52b684bea",
@@ -1148,8 +1013,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-cbed881207bf9a44",
@@ -1165,8 +1029,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-9edbf641485c44d0",
@@ -1181,8 +1044,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-e1847ee766de0bd0",
@@ -1197,8 +1059,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-c4b574c38922ca65",
@@ -1215,8 +1076,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-7820a44777163fa0",
@@ -1231,8 +1091,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-c650da23e10ccb61",
@@ -1248,13 +1107,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-09-30",
-        "notes": ""
-      }
     ]
   },
   {
@@ -1271,8 +1123,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-124a222a75c78118",
@@ -1287,8 +1138,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-a8d3e7f3ebf97466",
@@ -1303,8 +1153,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-293ca729b7068dc9",
@@ -1319,8 +1168,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-9d3ee090b2705ca6",
@@ -1335,8 +1183,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-c3d6b0d0f6f55737",
@@ -1351,8 +1198,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-7771af1bb6890f41",
@@ -1368,8 +1214,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-421daa11586d9a71",
@@ -1385,8 +1230,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-68a714b7d7fe6f56",
@@ -1402,8 +1246,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-0e87fce049b35229",
@@ -1420,8 +1263,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-9b526e9527af8a15",
@@ -1437,13 +1279,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-10-18",
-        "notes": ""
-      }
     ]
   },
   {
@@ -1459,8 +1294,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-5bd6ac6583088b1a",
@@ -1476,8 +1310,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-4cb55af4bd0a23a9",
@@ -1494,8 +1327,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-6f65f7dbd96b99c3",
@@ -1508,8 +1340,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-a7259716ca230673",
@@ -1524,8 +1355,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-f54a5d1476acea3e",
@@ -1542,8 +1372,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-4fb22b41b235f4b4",
@@ -1556,8 +1385,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-5b15dbb60b66575d",
@@ -1573,8 +1401,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-99d56eb39a5f7cd4",
@@ -1590,8 +1417,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-92f0c8cabce51929",
@@ -1606,13 +1432,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": [
-      {
-        "machineId": "cnc",
-        "dateAdded": "2025-12-04",
-        "notes": "away for the Oct session"
-      }
     ]
   },
   {
@@ -1629,8 +1448,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-da0c7cfa05d1f2ca",
@@ -1647,8 +1465,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-97882ac89c38a046",
@@ -1661,19 +1478,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": false,
     "orientationEvidence": "not recorded",
-    "signoffs": [],
-    "waitlist": [
-      {
-        "machineId": "table-saw",
-        "dateAdded": "2026-06-17",
-        "notes": "can't do Saturday mornings till Dec"
-      },
-      {
-        "machineId": "table-saw",
-        "dateAdded": "2026-09-03",
-        "notes": ""
-      }
-    ]
+    "signoffs": []
   },
   {
     "id": "m-c3beaa3e3d0b0ff2",
@@ -1688,13 +1493,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "machine sign-off requires prior orientation",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-06-07",
-        "notes": "can't do Saturday mornings till Dec"
-      }
     ]
   },
   {
@@ -1710,8 +1508,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-a8b7b12441823553",
@@ -1729,8 +1526,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-88dcbf567394086f",
@@ -1747,8 +1543,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-ceac482b809f6890",
@@ -1764,8 +1559,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-0b3c1fc13eff8be8",
@@ -1780,8 +1574,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-f9e1997deb3bbedf",
@@ -1794,8 +1587,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": "m-c650da23e10ccb61",
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-2e2d998f17894e91",
@@ -1811,8 +1603,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-dae3d8a5a37f668f",
@@ -1828,8 +1619,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-c460e7daa3b6f19e",
@@ -1844,8 +1634,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-979a0fd7137eaf05",
@@ -1862,8 +1651,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-db7dd214c2c6bbff",
@@ -1878,8 +1666,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-3fe1cfa084d66689",
@@ -1895,8 +1682,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-b253aa0134e69bd1",
@@ -1911,8 +1697,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-ecb670f6da19ca51",
@@ -1930,8 +1715,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-b1435d67e40c833d",
@@ -1949,8 +1733,7 @@ export const PRACTICE_MEMBERS = [
       "laser",
       "printer",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-f63d3733d5cb0e1a",
@@ -1966,13 +1749,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-09-07",
-        "notes": ""
-      }
     ]
   },
   {
@@ -1989,8 +1765,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-1f1bfef4fa3fc070",
@@ -2006,8 +1781,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-02feef8c780e23ca",
@@ -2020,8 +1794,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-0e77838c74648e9a",
@@ -2036,8 +1809,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-d5ffcda111197fc1",
@@ -2050,8 +1822,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": "m-f37a7a2801a74a04",
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-e8ce32974d0abebc",
@@ -2066,8 +1837,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-d689efc87e5e3f18",
@@ -2082,8 +1852,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-b3bae4bb842e1946",
@@ -2098,13 +1867,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": [
-      {
-        "machineId": "table-saw",
-        "dateAdded": "2026-10-27",
-        "notes": ""
-      }
     ]
   },
   {
@@ -2120,8 +1882,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-060db553c49d3062",
@@ -2136,13 +1897,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-04-09",
-        "notes": "away for the Oct session"
-      }
     ]
   },
   {
@@ -2158,13 +1912,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": [
-      {
-        "machineId": "table-saw",
-        "dateAdded": "2026-02-12",
-        "notes": "missed the Sep session"
-      }
     ]
   },
   {
@@ -2181,8 +1928,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-15f650f2d4f793a1",
@@ -2198,8 +1944,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-a88459fecfeef26e",
@@ -2212,14 +1957,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-06-29",
-        "notes": "couldn't make it, still keen"
-      }
-    ]
+    "signoffs": []
   },
   {
     "id": "m-11a2af12dd4c409a",
@@ -2235,8 +1973,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-1e2ca35e2151d28c",
@@ -2251,8 +1988,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-f9d9b0af11082273",
@@ -2268,8 +2004,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "cnc",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-b404f704b34c4875",
@@ -2284,8 +2019,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-3e84ecec119d03f2",
@@ -2298,14 +2032,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-10-28",
-        "notes": ""
-      }
-    ]
+    "signoffs": []
   },
   {
     "id": "m-89e60f14e659f4fd",
@@ -2318,8 +2045,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": "m-c650da23e10ccb61",
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-139a1d6830a3af2f",
@@ -2334,8 +2060,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-08f3a348aa769596",
@@ -2350,8 +2075,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-96142b065f5b69b7",
@@ -2367,8 +2091,7 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-e0458688d7445028",
@@ -2383,8 +2106,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-56e36b76d6d1006a",
@@ -2399,8 +2121,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-082aa68e87d5b499",
@@ -2416,13 +2137,6 @@ export const PRACTICE_MEMBERS = [
     "signoffs": [
       "laser",
       "printer"
-    ],
-    "waitlist": [
-      {
-        "machineId": "cnc",
-        "dateAdded": "2026-04-18",
-        "notes": "missed the Sep session"
-      }
     ]
   },
   {
@@ -2440,8 +2154,7 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "laser",
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-83f9616518f7e86d",
@@ -2456,8 +2169,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-dee24bdc02da3cbe",
@@ -2470,8 +2182,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": "m-f2555660864bdace",
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-ffbc71fc664036ee",
@@ -2486,13 +2197,6 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "cnc"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-09-15",
-        "notes": ""
-      }
     ]
   },
   {
@@ -2508,8 +2212,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-122d3c60480772e4",
@@ -2526,18 +2229,6 @@ export const PRACTICE_MEMBERS = [
       "cnc",
       "printer",
       "table-saw"
-    ],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-07-29",
-        "notes": "can't do Saturday mornings till Dec"
-      },
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-10-01",
-        "notes": "asked again"
-      }
     ]
   },
   {
@@ -2553,8 +2244,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-9a4f246a183ab567",
@@ -2569,8 +2259,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "laser"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-e4fda0122aa4ecb3",
@@ -2585,8 +2274,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "table-saw"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-885eb94c9662a38a",
@@ -2599,8 +2287,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-d0a5137b449fc010",
@@ -2615,8 +2302,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-dcf6b1fdb27dce3f",
@@ -2629,8 +2315,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-69f7e4a0455be7a8",
@@ -2643,8 +2328,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   },
   {
     "id": "m-3827b0b169aae527",
@@ -2657,14 +2341,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": [
-      {
-        "machineId": "cnc",
-        "dateAdded": "2026-08-08",
-        "notes": ""
-      }
-    ]
+    "signoffs": []
   },
   {
     "id": "m-a0679d90aec19f09",
@@ -2677,14 +2354,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-11-12",
-        "notes": ""
-      }
-    ]
+    "signoffs": []
   },
   {
     "id": "m-b6881bc0c5893fa7",
@@ -2699,8 +2369,7 @@ export const PRACTICE_MEMBERS = [
     "orientationEvidence": "member list",
     "signoffs": [
       "printer"
-    ],
-    "waitlist": []
+    ]
   },
   {
     "id": "m-00cce19062c91b1c",
@@ -2713,14 +2382,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": [
-      {
-        "machineId": "laser",
-        "dateAdded": "2026-10-25",
-        "notes": ""
-      }
-    ]
+    "signoffs": []
   },
   {
     "id": "m-55d42974cd38de0a",
@@ -2733,8 +2395,7 @@ export const PRACTICE_MEMBERS = [
     "parentId": null,
     "orientationComplete": true,
     "orientationEvidence": "member list",
-    "signoffs": [],
-    "waitlist": []
+    "signoffs": []
   }
 ];
 
@@ -4865,336 +4526,7 @@ export const PRACTICE_SIGNOFF_HISTORY = [
   }
 ];
 
-export const PRACTICE_BOOKINGS = [
-  {
-    "id": "whiteboard-1",
-    "memberId": null,
-    "possibleMemberIds": [],
-    "memberLabel": "Raj P",
-    "machineId": "laser",
-    "date": "2026-11-24",
-    "startTime": "17:00",
-    "durationMinutes": 60,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": true,
-    "laserMaterial": true,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-2",
-    "memberId": null,
-    "possibleMemberIds": [
-      "m-e5241325846f86e1",
-      "m-632802f704fa7b27",
-      "m-b404f704b34c4875"
-    ],
-    "memberLabel": "Sadie",
-    "machineId": "printer-a",
-    "date": "2026-11-24",
-    "startTime": "18:00",
-    "durationMinutes": 180,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-3",
-    "memberId": null,
-    "possibleMemberIds": [],
-    "memberLabel": "Owen H",
-    "machineId": "table-saw",
-    "date": "2026-11-24",
-    "startTime": "19:00",
-    "durationMinutes": 60,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-4",
-    "memberId": "m-421daa11586d9a71",
-    "possibleMemberIds": [
-      "m-421daa11586d9a71"
-    ],
-    "memberLabel": "Jen A",
-    "machineId": "laser",
-    "date": "2026-11-25",
-    "startTime": "18:00",
-    "durationMinutes": 120,
-    "buddyId": "m-13d65b54512bc7f6",
-    "parentPresent": false,
-    "laserAttended": true,
-    "laserMaterial": true,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "Marcus",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-5",
-    "memberId": "m-6868283d641c5a1c",
-    "possibleMemberIds": [
-      "m-6868283d641c5a1c"
-    ],
-    "memberLabel": "Kofi",
-    "machineId": "cnc",
-    "date": "2026-11-25",
-    "startTime": "17:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-6",
-    "memberId": null,
-    "possibleMemberIds": [
-      "m-cf9d2282f095cbc6",
-      "m-e1847ee766de0bd0",
-      "m-ceac482b809f6890"
-    ],
-    "memberLabel": "Tessa",
-    "machineId": "printer-b",
-    "date": "2026-11-25",
-    "startTime": "17:00",
-    "durationMinutes": 240,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "long print",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-7",
-    "memberId": null,
-    "possibleMemberIds": [
-      "m-3b6cfe3586955964",
-      "m-a0679d90aec19f09"
-    ],
-    "memberLabel": "Paige",
-    "machineId": "laser",
-    "date": "2026-11-26",
-    "startTime": "19:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": true,
-    "laserMaterial": true,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "Liam replaced",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-8",
-    "memberId": "m-67e443de83f9dbc9",
-    "possibleMemberIds": [
-      "m-67e443de83f9dbc9"
-    ],
-    "memberLabel": "Nico",
-    "machineId": "printer-a",
-    "date": "2026-11-26",
-    "startTime": "17:00",
-    "durationMinutes": 60,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-9",
-    "memberId": null,
-    "possibleMemberIds": [
-      "m-af87f1818640a1aa",
-      "m-81ba6b7cb14f4b01"
-    ],
-    "memberLabel": "Gavin",
-    "machineId": "table-saw",
-    "date": "2026-11-26",
-    "startTime": "18:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-10",
-    "memberId": "m-aec0e28a2e83d25c",
-    "possibleMemberIds": [
-      "m-aec0e28a2e83d25c"
-    ],
-    "memberLabel": "Moira",
-    "machineId": "laser",
-    "date": "2026-11-28",
-    "startTime": "10:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": true,
-    "laserMaterial": true,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-11",
-    "memberId": "m-88177aebcfdf6a75",
-    "possibleMemberIds": [
-      "m-88177aebcfdf6a75"
-    ],
-    "memberLabel": "Hiro",
-    "machineId": "laser",
-    "date": "2026-11-28",
-    "startTime": "13:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": true,
-    "laserMaterial": true,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-12",
-    "memberId": null,
-    "possibleMemberIds": [
-      "m-a750128161e935e1",
-      "m-3fe1cfa084d66689",
-      "m-11a2af12dd4c409a",
-      "m-96142b065f5b69b7"
-    ],
-    "memberLabel": "Iris",
-    "machineId": "printer-a",
-    "date": "2026-11-28",
-    "startTime": "12:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-13",
-    "memberId": null,
-    "possibleMemberIds": [
-      "m-055e65e40a04d872",
-      "m-955f786588e29fae",
-      "m-37e713ef26c844f4",
-      "m-7771af1bb6890f41"
-    ],
-    "memberLabel": "Dmitri",
-    "machineId": "cnc",
-    "date": "2026-11-28",
-    "startTime": "11:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  },
-  {
-    "id": "whiteboard-14",
-    "memberId": null,
-    "possibleMemberIds": [],
-    "memberLabel": "Wes",
-    "machineId": "table-saw",
-    "date": "2026-11-28",
-    "startTime": "14:00",
-    "durationMinutes": 120,
-    "buddyId": null,
-    "parentPresent": false,
-    "laserAttended": false,
-    "laserMaterial": false,
-    "status": "confirmed",
-    "createdAt": "2026-11-24T12:00:00.000Z",
-    "checkedInAt": null,
-    "releasedAt": null,
-    "source": "Current whiteboard",
-    "note": "",
-    "locked": true
-  }
-];
+export const PRACTICE_BOOKINGS = [];
 
 export const PRACTICE_DATA_REVIEW = {
   "signoffs": [
@@ -5213,6 +4545,5 @@ export const PRACTICE_DATA_REVIEW = {
       "name": "",
       "reason": "Required field missing"
     }
-  ],
-  "waitlist": []
+  ]
 };

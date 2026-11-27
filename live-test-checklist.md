@@ -33,7 +33,7 @@ A disallowed task must create no booking, show the correct reason, and give the 
 3. Rishabh enters the three supplied identity fields.
 4. The tool must either find one exact practice record or show one neutral not-found message.
 5. Rishabh chooses the requested machine, date, time and duration.
-6. The tool applies that member's active status, orientation, youth category, sign-offs, waitlist, current bookings and relevant rules.
+6. The tool applies that member's active status, orientation, youth category, sign-offs, test-session bookings and relevant rules.
 7. An allowed task creates the correct booking.
 8. A disallowed task creates no booking and gives the correct reason and next step.
 9. Record whether the task was handled correctly and whether Rishabh needed help.
@@ -54,7 +54,6 @@ The three exact members and tasks are intentionally unknown before the call. Do 
 - [ ] Overlapping machine bookings are blocked.
 - [ ] An unavailable machine is blocked.
 - [ ] Printer A and Printer B have separate booking conflicts.
-- [ ] A waitlisted member sees that existing waitlist entry.
 - [ ] Incorrect identity details do not reveal which field was wrong.
 
 ## Evidence after the test

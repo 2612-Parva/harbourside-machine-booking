@@ -120,20 +120,11 @@ export function eligibleLaserBuddies(state, request, memberId) {
   });
 }
 
-export function trainingNextStep(machineId, date, member = null) {
+export function trainingNextStep(machineId, date) {
   const month = Number(String(date).split("-")[1]);
   const machine = getMachine(machineId);
   if (!machine) return "Ask staff to confirm the machine and training route.";
   const signoffId = machine.signoffId ?? machine.id;
-
-  const waiting = member?.waitlist?.find(
-    (item) => item.machineId === signoffId,
-  );
-  if (waiting) {
-    return `You are already on Theo's ${machine.name} training waitlist${
-      waiting.dateAdded ? ` since ${waiting.dateAdded}` : ""
-    }. Ask Theo for your position before making another request.`;
-  }
 
   if (
     machine.largeMachine &&
@@ -232,7 +223,7 @@ export function evaluateBooking(state, request) {
       issue(
         "signoff_required",
         `${member.name} is not signed off on the ${machine.name}.`,
-        trainingNextStep(machine.id, request.date, member),
+        trainingNextStep(machine.id, request.date),
       ),
     );
   }

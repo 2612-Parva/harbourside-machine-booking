@@ -1,10 +1,11 @@
 import { STORAGE_KEY } from "./config.js";
-import { createInitialState } from "./data.js";
+import { createInitialState, DATA_VERSION } from "./data.js";
 
 function isUsableState(value) {
   return (
     value &&
     typeof value === "object" &&
+    value.version === DATA_VERSION &&
     Array.isArray(value.members) &&
     Array.isArray(value.bookings) &&
     Array.isArray(value.signoffHistory)

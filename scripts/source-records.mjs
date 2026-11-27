@@ -39,20 +39,3 @@ export const NEW_SIGNOFFS = [
   ["2026-11-21", "Joel Nguyen", "CNC router", "Walt", ""],
   ["2026-11-21", "Ben Langille", "router", "Walt", ""],
 ];
-
-export const WHITEBOARD_BOOKINGS = [
-  ["2026-11-24", "laser", "17:00", 60, "Raj P", ""],
-  ["2026-11-24", "printer-a", "18:00", 180, "Sadie", ""],
-  ["2026-11-24", "table-saw", "19:00", 60, "Owen H", ""],
-  ["2026-11-25", "laser", "18:00", 120, "Jen A", "Marcus"],
-  ["2026-11-25", "cnc", "17:00", 120, "Kofi", ""],
-  ["2026-11-25", "printer-b", "17:00", 240, "Tessa", "long print"],
-  ["2026-11-26", "laser", "19:00", 120, "Paige", "Liam replaced"],
-  ["2026-11-26", "printer-a", "17:00", 60, "Nico", ""],
-  ["2026-11-26", "table-saw", "18:00", 120, "Gavin", ""],
-  ["2026-11-28", "laser", "10:00", 120, "Moira", ""],
-  ["2026-11-28", "laser", "13:00", 120, "Hiro", ""],
-  ["2026-11-28", "printer-a", "12:00", 120, "Iris", ""],
-  ["2026-11-28", "cnc", "11:00", 120, "Dmitri", ""],
-  ["2026-11-28", "table-saw", "14:00", 120, "Wes", ""],
-];
