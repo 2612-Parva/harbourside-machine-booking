@@ -23,18 +23,43 @@
 
     <main id="main" class="page-shell">
       <section id="notice" class="notice notice-info" aria-label="Demo notice">
-        <strong>Invented test data only.</strong>
-        This version tests booking rules. It does not control a machine or prove a member's identity.
+        <strong>Friday practice records.</strong>
+        Enter the details supplied for your member. No password or inbox check is needed.
       </section>
 
-      <section id="profile-view" class="panel" aria-labelledby="profile-title">
+      <section id="identity-view" class="panel" aria-labelledby="identity-title">
         <p class="step-label">Step 1 of 3</p>
-        <h2 id="profile-title">Who are you testing as?</h2>
+        <h2 id="identity-title">Find your member record</h2>
         <p class="muted">
-          Choose one Harbourside test member. A real system would require board-approved
-          authentication.
+          Use the name, member number and email supplied for this task.
+          This is a practice identity check, not a production login.
         </p>
-        <div id="profile-list" class="profile-grid"></div>
+        <form id="identity-form" novalidate>
+          <div class="form-grid identity-grid">
+            <label>
+              Full name
+              <input id="identity-name" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Member number
+              <input
+                id="identity-number"
+                name="memberNumber"
+                inputmode="numeric"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <label class="identity-email">
+              Email
+              <input id="identity-email" name="email" type="email" autocomplete="email" required />
+            </label>
+          </div>
+          <button class="button button-primary full-width" type="submit">
+            Continue to booking
+          </button>
+        </form>
+        <div id="identity-result" class="result result-blocked hidden" role="alert"></div>
       </section>
 
       <section id="app-view" class="hidden">
@@ -43,9 +68,10 @@
             <p class="eyebrow">Current test member</p>
             <h2 id="member-name">Member</h2>
             <p id="member-summary" class="muted"></p>
+            <p id="task-timer" class="task-timer">Task timer running</p>
           </div>
           <button id="switch-member" class="button button-secondary" type="button">
-            Switch member
+            Start next member
           </button>
         </div>
 
@@ -152,7 +178,7 @@
 
       <footer class="footer">
         <a href="./staff.html">Staff test tools</a>
-        <button id="clear-data" class="link-button" type="button">Clear demo data</button>
+        <button id="clear-data" class="link-button" type="button">Reset Friday test</button>
       </footer>
     </main>
 

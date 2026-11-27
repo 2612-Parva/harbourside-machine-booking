@@ -53,7 +53,11 @@ function renderMemberOptions() {
 }
 
 function renderMachineOptions() {
-  elements.machine.innerHTML = MACHINES.map(
+  const signoffMachines = [
+    ...MACHINES.filter((machine) => machine.signoffId !== "printer"),
+    getMachine("printer"),
+  ];
+  elements.machine.innerHTML = signoffMachines.map(
     (machine) => `<option value="${machine.id}">${escapeHtml(machine.name)}</option>`,
   ).join("");
 }
@@ -78,6 +82,7 @@ function handleSignoff(event) {
   const machine = getMachine(elements.machine.value);
   const trainer = elements.trainer.value;
   if (!member || !machine) return;
+  const signoffId = machine.signoffId ?? machine.id;
 
   if (machine.largeMachine && trainer !== "Walt") {
     showResult(
@@ -92,7 +97,7 @@ function handleSignoff(event) {
   const existing = state.signoffHistory.some(
     (record) =>
       record.memberId === member.id &&
-      record.machineId === machine.id &&
+      record.machineId === signoffId &&
       record.date === elements.date.value &&
       record.trainer === trainer,
   );
@@ -106,21 +111,21 @@ function handleSignoff(event) {
     return;
   }
 
-  if (!member.signoffs.includes(machine.id)) member.signoffs.push(machine.id);
+  if (!member.signoffs.includes(signoffId)) member.signoffs.push(signoffId);
   state.signoffHistory.push({
     id: crypto.randomUUID(),
     memberId: member.id,
-    machineId: machine.id,
+    machineId: signoffId,
     date: elements.date.value,
     trainer,
     notes: elements.notes.value.trim(),
-    source: "Staff demo form",
+    source: "Staff Friday practice form",
   });
   addAuditEvent(
     state,
     "signoff_recorded",
     `${member.name} signed off on ${machine.name} by ${trainer}`,
-    { memberId: member.id, machineId: machine.id },
+    { memberId: member.id, machineId: signoffId },
   );
   saveState(state);
 
@@ -286,13 +291,13 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `harbourside-demo-evidence-${todayInput()}.json`;
+  link.download = `harbourside-friday-evidence-${todayInput()}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }
 
 function handleReset() {
-  if (!window.confirm("Reset all local demo records and bookings?")) return;
+  if (!window.confirm("Reset all local Friday practice records and bookings?")) return;
   state = resetState();
   importPreview = null;
   importedFileText = "";

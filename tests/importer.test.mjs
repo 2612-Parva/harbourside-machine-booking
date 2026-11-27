@@ -39,6 +39,14 @@ test("changed machine aliases and signer initials are accepted", () => {
   assert.equal(preview.accepted[0].signoff.trainer, "Walt");
 });
 
+test("written dates normalize before duplicate checks", () => {
+  const preview = previewSignoffImport(
+    'name,machine,date,trainer\nJen Akerley,LC,"Dec 7, 2024",Walt\n',
+    createInitialState(),
+  );
+  assert.equal(preview.accepted[0].signoff.date, "2024-12-07");
+});
+
 test("large supplied-shape binder can be previewed without silent row loss", async () => {
   const sourceUrl = new URL("../../signoff-binder-typed.csv", import.meta.url);
   let text;

@@ -74,6 +74,18 @@ function readField(record, choices) {
   return "";
 }
 
+function normalizeDate(value) {
+  const raw = String(value ?? "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const parsed = new Date(`${raw} 12:00:00`);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return [
+    parsed.getFullYear(),
+    String(parsed.getMonth() + 1).padStart(2, "0"),
+    String(parsed.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
 function stableMemberId(name) {
   const slug = normalizeName(name)
     .replace(/[^\p{L}\p{N}]+/gu, "-")
@@ -113,7 +125,7 @@ export function previewSignoffImport(text, state) {
   for (const record of parsed.records) {
     const name = readField(record, ["name", "member", "member_name"]);
     const machineRaw = readField(record, ["machine", "machine_name", "equipment"]);
-    const date = readField(record, ["date", "signoff_date", "signed_off_date"]);
+    const dateRaw = readField(record, ["date", "signoff_date", "signed_off_date"]);
     const trainerRaw = readField(record, [
       "signed_off_by",
       "trainer",
@@ -122,8 +134,9 @@ export function previewSignoffImport(text, state) {
     const notes = readField(record, ["notes", "note"]);
     const machineId = normalizeMachine(machineRaw);
     const trainer = normalizeTrainer(trainerRaw);
+    const date = normalizeDate(dateRaw);
 
-    if (!name || !machineRaw || !date || !trainerRaw) {
+    if (!name || !machineRaw || !dateRaw || !trainerRaw) {
       needsCheck.push({
         row: record.__row,
         reason: "Name, machine, date, and trainer are required.",

@@ -1,4 +1,4 @@
-export const RULES_VERSION = "2026-11-26-demo-1";
+export const RULES_VERSION = "2026-11-27-practice-2";
 
 export const RULES = Object.freeze({
   minimumAgeForLargeMachines: 18,
@@ -26,6 +26,7 @@ export const MACHINES = Object.freeze([
   {
     id: "laser",
     name: "Laser cutter",
+    signoffId: "laser",
     largeMachine: true,
     trainer: "Walt",
     safety: [
@@ -37,6 +38,7 @@ export const MACHINES = Object.freeze([
   {
     id: "cnc",
     name: "CNC router",
+    signoffId: "cnc",
     largeMachine: true,
     trainer: "Walt",
     safety: ["Use the correct bit and clamps.", "Report any crash or damage immediately."],
@@ -44,13 +46,23 @@ export const MACHINES = Object.freeze([
   {
     id: "table-saw",
     name: "Table saw",
+    signoffId: "table-saw",
     largeMachine: true,
     trainer: "Walt",
     safety: ["Keep the blade guard fitted.", "Report every injury or near miss."],
   },
   {
-    id: "printer",
-    name: "3D printer",
+    id: "printer-a",
+    name: "3D printer A",
+    signoffId: "printer",
+    largeMachine: false,
+    trainer: "Theo or Walt",
+    safety: ["Youth members require parent supervision.", "Report worn or failed parts."],
+  },
+  {
+    id: "printer-b",
+    name: "3D printer B",
+    signoffId: "printer",
     largeMachine: false,
     trainer: "Theo or Walt",
     safety: ["Youth members require parent supervision.", "Report worn or failed parts."],
@@ -73,6 +85,8 @@ export const MACHINE_ALIASES = Object.freeze({
   "3dp": "printer",
   "3d printer": "printer",
   "3d printers": "printer",
+  "printer a": "printer",
+  "printer b": "printer",
 });
 
 export const TRAINER_ALIASES = Object.freeze({
@@ -81,6 +95,7 @@ export const TRAINER_ALIASES = Object.freeze({
   wg: "Walt",
   theo: "Theo",
   to: "Theo",
+  t: "Theo",
   kim: "Kim",
 });
 
@@ -111,4 +126,4 @@ export const RULE_CARDS = Object.freeze([
   },
 ]);
 
-export const STORAGE_KEY = "harbourside-booking-demo-v1";
+export const STORAGE_KEY = "harbourside-booking-practice-v2";

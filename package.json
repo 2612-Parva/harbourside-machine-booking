@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:data": "node scripts/build-practice-data.mjs",
     "test": "node --test tests/*.test.mjs",
     "serve": "python -m http.server 8766"
   }

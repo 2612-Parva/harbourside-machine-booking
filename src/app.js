@@ -1,5 +1,6 @@
 import { MACHINES, RULE_CARDS, RULES, RULES_VERSION } from "./config.js";
-import { todayDate, tomorrowDate } from "./data.js";
+import { todayDate } from "./data.js";
+import { findMemberByIdentity } from "./identity.js";
 import {
   bookingNeedsLaserBuddy,
   eligibleLaserBuddies,
@@ -14,13 +15,20 @@ import { addAuditEvent, loadState, resetState, saveState } from "./storage.js";
 let state = loadState();
 let activeTab = "book";
 let transientMessage = "";
+let taskStartedAt = null;
+let taskHandledAt = null;
 
 const elements = {
-  profileView: document.querySelector("#profile-view"),
-  profileList: document.querySelector("#profile-list"),
+  identityView: document.querySelector("#identity-view"),
+  identityForm: document.querySelector("#identity-form"),
+  identityName: document.querySelector("#identity-name"),
+  identityNumber: document.querySelector("#identity-number"),
+  identityEmail: document.querySelector("#identity-email"),
+  identityResult: document.querySelector("#identity-result"),
   appView: document.querySelector("#app-view"),
   memberName: document.querySelector("#member-name"),
   memberSummary: document.querySelector("#member-summary"),
+  taskTimer: document.querySelector("#task-timer"),
   switchMember: document.querySelector("#switch-member"),
   tabs: [...document.querySelectorAll(".tab")],
   tabPanels: [...document.querySelectorAll(".tab-panel")],
@@ -58,17 +66,70 @@ function currentMember() {
 }
 
 function machineName(machineId) {
+  if (machineId === "printer") return "3D printers";
   return getMachine(machineId)?.name ?? machineId;
 }
 
-function profileDefaults(memberId) {
-  if (memberId === "maya-thomas-demo") {
-    return { machine: "cnc", time: "15:00" };
-  }
-  if (memberId === "jordan-lee-demo") {
-    return { machine: "laser", time: "18:30" };
-  }
-  return { machine: "laser", time: "17:00" };
+function startTaskTimer() {
+  if (!taskStartedAt) taskStartedAt = new Date();
+}
+
+function resetTaskSession() {
+  taskStartedAt = null;
+  taskHandledAt = null;
+  transientMessage = "";
+  activeTab = "book";
+  elements.identityForm.reset();
+  elements.identityResult.classList.add("hidden");
+  elements.identityResult.textContent = "";
+}
+
+function elapsedSeconds() {
+  if (!taskStartedAt) return 0;
+  const end = taskHandledAt ?? new Date();
+  return Math.max(0, Math.round((end.getTime() - taskStartedAt.getTime()) / 1000));
+}
+
+function durationLabel(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  if (!minutes) return `${seconds} second${seconds === 1 ? "" : "s"}`;
+  return `${minutes} minute${minutes === 1 ? "" : "s"} ${seconds} seconds`;
+}
+
+function isTerminalResult(result) {
+  if (result.allowed) return true;
+  const terminalCodes = new Set([
+    "membership_inactive",
+    "machine_unavailable",
+    "orientation_required",
+    "age_unknown",
+    "underage_large_machine",
+    "signoff_required",
+    "daily_limit",
+    "machine_conflict",
+    "member_conflict",
+  ]);
+  if (result.issues.some((item) => terminalCodes.has(item.code))) return true;
+  return result.requiresBuddy && result.eligibleBuddies.length === 0;
+}
+
+function markTaskHandled(result, request) {
+  if (taskHandledAt || !isTerminalResult(result)) return;
+  taskHandledAt = new Date();
+  addAuditEvent(
+    state,
+    "member_task_handled",
+    result.allowed ? "Booking approved" : "Booking safely blocked",
+    {
+      memberId: request.memberId,
+      machineId: request.machineId,
+      decision: result.allowed ? "allowed" : "blocked",
+      durationSeconds: elapsedSeconds(),
+      issueCodes: result.issues.map((item) => item.code),
+    },
+  );
+  saveState(state);
 }
 
 function buildRequest() {
@@ -86,58 +147,54 @@ function buildRequest() {
   };
 }
 
-function renderProfiles() {
-  const profiles = state.members.filter((member) => member.testProfile);
-  elements.profileList.innerHTML = profiles
-    .map(
-      (member) => `
-        <button class="profile-card" type="button" data-member-id="${escapeHtml(member.id)}">
-          <span>
-            <span class="profile-purpose">${escapeHtml(member.profilePurpose)}</span>
-            <strong>${escapeHtml(member.name)}</strong>
-          </span>
-          <p>
-            ${member.orientationComplete ? "Orientation complete" : "Orientation required"} ·
-            ${member.signoffs.length ? member.signoffs.map(machineName).join(", ") : "No machine sign-offs"}
-          </p>
-          <span class="button button-secondary button-small">Use this profile</span>
-        </button>
-      `,
-    )
-    .join("");
-
-  elements.profileList.querySelectorAll("[data-member-id]").forEach((button) => {
-    button.addEventListener("click", () => selectMember(button.dataset.memberId));
-  });
-}
-
 function populateMachines() {
   elements.machine.innerHTML = MACHINES.map(
     (machine) => `<option value="${machine.id}">${escapeHtml(machine.name)}</option>`,
   ).join("");
 }
 
-function selectMember(memberId) {
-  const member = state.members.find((item) => item.id === memberId);
-  if (!member) return;
+async function handleIdentitySubmit(event) {
+  event.preventDefault();
+  startTaskTimer();
+
+  const details = {
+    name: elements.identityName.value,
+    memberNumber: elements.identityNumber.value,
+    email: elements.identityEmail.value,
+  };
+  if (!details.name.trim() || !details.memberNumber.trim() || !details.email.trim()) {
+    elements.identityResult.textContent = "Enter all three details to continue.";
+    elements.identityResult.classList.remove("hidden");
+    return;
+  }
+
+  const member = await findMemberByIdentity(state.members, details);
+  if (!member) {
+    addAuditEvent(
+      state,
+      "identity_not_matched",
+      "The three supplied fields did not match one practice record",
+    );
+    saveState(state);
+    elements.identityResult.innerHTML =
+      "<strong>Record not found.</strong> Check all three supplied details and try again. For privacy, the tool does not say which field differs.";
+    elements.identityResult.classList.remove("hidden");
+    return;
+  }
 
   state.currentMemberId = member.id;
-  addAuditEvent(state, "member_selected", `${member.name} started a test task`, {
-    memberId,
+  addAuditEvent(state, "member_verified", `${member.name} started a test task`, {
+    memberId: member.id,
   });
   saveState(state);
 
-  const defaults = profileDefaults(member.id);
-  elements.machine.value = defaults.machine;
-  elements.startTime.value = defaults.time;
-  elements.duration.value = "60";
-  elements.bookingDate.value = tomorrowDate();
-  elements.bookingResult.classList.add("hidden");
   elements.bookingForm.reset();
-  elements.machine.value = defaults.machine;
-  elements.bookingDate.value = tomorrowDate();
-  elements.startTime.value = defaults.time;
+  elements.machine.value = "laser";
+  elements.bookingDate.value = todayDate();
+  elements.startTime.value = "17:00";
   elements.duration.value = "60";
+  elements.bookingResult.classList.add("hidden");
+  elements.identityResult.classList.add("hidden");
   render();
 }
 
@@ -147,9 +204,13 @@ function renderMemberHeader(member) {
     ? member.signoffs.map(machineName).join(", ")
     : "none";
   elements.memberSummary.textContent =
-    `Age ${member.age ?? "not confirmed"} · ` +
-    `${member.orientationComplete ? "Orientation complete" : "Orientation required"} · ` +
+    `${member.status === "active" ? "Active membership" : "Membership not active"} · ` +
+    `${member.isYouth ? "Youth member" : "Adult or family member"} · ` +
+    `${member.orientationComplete ? "Orientation complete" : "Orientation not confirmed"} · ` +
     `Signed off: ${signoffs}`;
+  elements.taskTimer.textContent = taskHandledAt
+    ? `Task handled in ${durationLabel(elapsedSeconds())}`
+    : "Task timer running";
 }
 
 function renderMachineStatus() {
@@ -160,17 +221,20 @@ function renderMachineStatus() {
 
   const availability = state.machines[machine.id];
   const signedOff = hasSignoff(member, machine.id);
-  const ageAllowed =
-    !machine.largeMachine ||
-    (member.age != null && member.age >= RULES.minimumAgeForLargeMachines);
+  const ageAllowed = !machine.largeMachine || member.isYouth === false;
   const status =
-    availability?.available && signedOff && member.orientationComplete && ageAllowed;
+    member.status === "active" &&
+    availability?.available &&
+    signedOff &&
+    member.orientationComplete &&
+    ageAllowed;
 
   const detail = [];
   detail.push(signedOff ? "Training record found." : "Training record not found.");
-  if (machine.largeMachine && !ageAllowed) {
+  if (machine.largeMachine && member.isYouth) {
     detail.push(`This test requires age ${RULES.minimumAgeForLargeMachines} or older.`);
   }
+  if (member.status !== "active") detail.push("Membership is not active.");
   if (availability && !availability.available) {
     detail.push(`Unavailable${availability.reason ? `: ${availability.reason}` : "."}`);
   }
@@ -224,12 +288,13 @@ function renderConditionalFields() {
   const member = currentMember();
   if (!member) return;
   const machineId = elements.machine.value;
+  const machine = getMachine(machineId);
   const request = buildRequest();
 
   elements.laserSafety.classList.toggle("hidden", machineId !== "laser");
   elements.youthFieldset.classList.toggle(
     "hidden",
-    !(machineId === "printer" && member.age != null && member.age < 18),
+    !(machine?.signoffId === "printer" && member.isYouth),
   );
   renderBuddyOptions(request);
   renderMachineStatus();
@@ -246,6 +311,24 @@ function setActiveTab(tabName) {
     panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
   });
   if (tabName === "bookings") renderBookings();
+}
+
+function taskCompletionMarkup() {
+  if (!taskHandledAt) return "";
+  return `
+    <div class="task-complete">
+      <strong>Task handled in ${escapeHtml(durationLabel(elapsedSeconds()))}.</strong>
+      <button class="button button-secondary button-small" data-start-next type="button">
+        Start next member
+      </button>
+    </div>
+  `;
+}
+
+function bindNextMemberButtons() {
+  document.querySelectorAll("[data-start-next]").forEach((button) => {
+    button.addEventListener("click", startNextMember);
+  });
 }
 
 function renderResult(result, request, booking = null) {
@@ -268,6 +351,7 @@ function renderResult(result, request, booking = null) {
       </p>
       ${buddy ? `<p><strong>Buddy:</strong> ${escapeHtml(buddy.name)} must remain at the laser.</p>` : ""}
       <p><strong>Check in by ${escapeHtml(checkInDeadline)}.</strong> An unchecked booking is released after 15 minutes.</p>
+      ${taskCompletionMarkup()}
       <button class="button button-secondary button-small" id="view-bookings" type="button">
         View my bookings
       </button>
@@ -275,6 +359,7 @@ function renderResult(result, request, booking = null) {
     document.querySelector("#view-bookings")?.addEventListener("click", () => {
       setActiveTab("bookings");
     });
+    bindNextMemberButtons();
     return;
   }
 
@@ -292,7 +377,9 @@ function renderResult(result, request, booking = null) {
         )
         .join("")}
     </ul>
+    ${taskCompletionMarkup()}
   `;
+  bindNextMemberButtons();
 }
 
 function addMinutesLabel(time, minutes) {
@@ -350,6 +437,8 @@ function handleSubmit(event) {
     saveState(state);
   }
 
+  markTaskHandled(result, request);
+  renderMemberHeader(currentMember());
   renderResult(result, request, booking);
   renderBuddyOptions(request);
   elements.bookingResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -508,10 +597,9 @@ function renderRules() {
 
 function render() {
   const member = currentMember();
-  renderProfiles();
   renderRules();
 
-  elements.profileView.classList.toggle("hidden", Boolean(member));
+  elements.identityView.classList.toggle("hidden", Boolean(member));
   elements.appView.classList.toggle("hidden", !member);
 
   if (!member) return;
@@ -521,18 +609,31 @@ function render() {
   setActiveTab(activeTab);
 }
 
+function startNextMember() {
+  state.currentMemberId = null;
+  saveState(state);
+  resetTaskSession();
+  elements.bookingForm.reset();
+  elements.bookingDate.value = todayDate();
+  elements.startTime.value = "17:00";
+  elements.duration.value = "60";
+  elements.bookingResult.classList.add("hidden");
+  render();
+  elements.identityName.focus();
+}
+
 function bindEvents() {
   elements.tabs.forEach((tab) => {
     tab.addEventListener("click", () => setActiveTab(tab.dataset.tab));
   });
 
-  elements.switchMember.addEventListener("click", () => {
-    state.currentMemberId = null;
-    transientMessage = "";
-    saveState(state);
-    activeTab = "book";
-    render();
-  });
+  elements.switchMember.addEventListener("click", startNextMember);
+  elements.identityForm.addEventListener("submit", handleIdentitySubmit);
+  [
+    elements.identityName,
+    elements.identityNumber,
+    elements.identityEmail,
+  ].forEach((input) => input.addEventListener("input", startTaskTimer));
 
   [
     elements.machine,
@@ -548,15 +649,15 @@ function bindEvents() {
   elements.bookingForm.addEventListener("submit", handleSubmit);
 
   elements.clearData.addEventListener("click", () => {
-    if (!window.confirm("Clear all local demo bookings and restore the test profiles?")) {
+    if (!window.confirm("Reset all Friday test bookings and timing evidence?")) {
       return;
     }
     state = resetState();
-    activeTab = "book";
-    transientMessage = "";
+    resetTaskSession();
     elements.bookingForm.reset();
-    elements.bookingDate.value = tomorrowDate();
+    elements.bookingDate.value = todayDate();
     elements.startTime.value = "17:00";
+    elements.duration.value = "60";
     render();
   });
 }
@@ -564,16 +665,9 @@ function bindEvents() {
 function initialize() {
   populateMachines();
   elements.bookingDate.min = todayDate();
-  elements.bookingDate.value = tomorrowDate();
+  elements.bookingDate.value = todayDate();
   elements.startTime.value = "17:00";
   bindEvents();
-
-  const requestedMember = new URLSearchParams(window.location.search).get("member");
-  if (requestedMember && state.members.some((member) => member.id === requestedMember)) {
-    state.currentMemberId = requestedMember;
-    saveState(state);
-  }
-
   render();
 }
 

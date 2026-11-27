@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { createInitialState } from "../src/data.js";
+import { findMemberByIdentity } from "../src/identity.js";
 import {
   bookingNeedsLaserBuddy,
   eligibleLaserBuddies,
@@ -14,9 +15,21 @@ function state() {
   return structuredClone(createInitialState());
 }
 
+const seed = createInitialState();
+const memberId = (name) => {
+  const member = seed.members.find((item) => item.name === name);
+  assert.ok(member, `Missing practice member: ${name}`);
+  return member.id;
+};
+
+const JEN = memberId("Jen Akerley");
+const AMIRA = memberId("Amira Haddad");
+const MARCUS = memberId("Marcus Bell");
+const BRYCE = memberId("Bryce MacIsaac");
+
 function request(overrides = {}) {
   return {
-    memberId: "jen-akerley-demo",
+    memberId: JEN,
     machineId: "laser",
     date: "2026-11-27",
     startTime: "17:00",
@@ -43,7 +56,7 @@ test("untrained adult is blocked with a sign-off reason", () => {
   const result = evaluateBooking(
     state(),
     request({
-      memberId: "maya-thomas-demo",
+      memberId: AMIRA,
       machineId: "cnc",
       startTime: "15:00",
       laserAttended: false,
@@ -51,13 +64,13 @@ test("untrained adult is blocked with a sign-off reason", () => {
     }),
   );
   assert.equal(result.allowed, false);
-  assert.ok(issueCodes(result).includes("signoff_required"));
+  assert.deepEqual(issueCodes(result), ["signoff_required"]);
 });
 
 test("laser booking after 6 PM requires a buddy", () => {
   const result = evaluateBooking(
     state(),
-    request({ memberId: "jordan-lee-demo", startTime: "18:30" }),
+    request({ startTime: "18:30" }),
   );
   assert.equal(result.allowed, false);
   assert.equal(result.requiresBuddy, true);
@@ -68,9 +81,8 @@ test("eligible laser buddy allows an after-6 PM booking", () => {
   const result = evaluateBooking(
     state(),
     request({
-      memberId: "jordan-lee-demo",
       startTime: "18:30",
-      buddyId: "marcus-chen-demo",
+      buddyId: MARCUS,
     }),
   );
   assert.equal(result.allowed, true);
@@ -80,9 +92,8 @@ test("member cannot select themselves as a buddy", () => {
   const result = evaluateBooking(
     state(),
     request({
-      memberId: "jordan-lee-demo",
       startTime: "18:30",
-      buddyId: "jordan-lee-demo",
+      buddyId: JEN,
     }),
   );
   assert.equal(result.allowed, false);
@@ -93,7 +104,7 @@ test("buddy with an overlapping booking is not eligible", () => {
   const current = state();
   current.bookings.push({
     id: "busy-buddy",
-    memberId: "marcus-chen-demo",
+    memberId: MARCUS,
     machineId: "cnc",
     date: "2026-11-27",
     startTime: "18:00",
@@ -101,15 +112,14 @@ test("buddy with an overlapping booking is not eligible", () => {
     status: "confirmed",
   });
   const candidateRequest = request({
-    memberId: "jordan-lee-demo",
     startTime: "18:30",
   });
   const buddies = eligibleLaserBuddies(
     current,
     candidateRequest,
-    "jordan-lee-demo",
+    JEN,
   );
-  assert.equal(buddies.some((buddy) => buddy.id === "marcus-chen-demo"), false);
+  assert.equal(buddies.some((buddy) => buddy.id === MARCUS), false);
 });
 
 test("booking that crosses 6 PM requires a buddy", () => {
@@ -125,7 +135,7 @@ test("booking that crosses 6 PM requires a buddy", () => {
 
 test("youth member is blocked from a large machine", () => {
   const current = state();
-  const leo = current.members.find((member) => member.id === "leo-martin-demo");
+  const leo = current.members.find((member) => member.id === BRYCE);
   leo.signoffs.push("laser");
   const result = evaluateBooking(
     current,
@@ -139,8 +149,8 @@ test("youth printer booking requires parent supervision", () => {
   const withoutParent = evaluateBooking(
     state(),
     request({
-      memberId: "leo-martin-demo",
-      machineId: "printer",
+      memberId: BRYCE,
+      machineId: "printer-a",
       parentPresent: false,
       laserAttended: false,
       laserMaterial: false,
@@ -151,8 +161,8 @@ test("youth printer booking requires parent supervision", () => {
   const withParent = evaluateBooking(
     state(),
     request({
-      memberId: "leo-martin-demo",
-      machineId: "printer",
+      memberId: BRYCE,
+      machineId: "printer-a",
       parentPresent: true,
       laserAttended: false,
       laserMaterial: false,
@@ -165,7 +175,7 @@ test("two-hour daily limit is cumulative", () => {
   const current = state();
   current.bookings.push({
     id: "existing-hour",
-    memberId: "jen-akerley-demo",
+    memberId: JEN,
     machineId: "laser",
     date: "2026-11-27",
     startTime: "09:00",
@@ -184,7 +194,7 @@ test("overlapping machine booking is blocked", () => {
   const current = state();
   current.bookings.push({
     id: "existing-laser",
-    memberId: "jordan-lee-demo",
+    memberId: MARCUS,
     machineId: "laser",
     date: "2026-11-27",
     startTime: "16:30",
@@ -198,13 +208,16 @@ test("overlapping machine booking is blocked", () => {
 
 test("orientation is required", () => {
   const current = state();
-  const nora = current.members.find((member) => member.id === "nora-okafor-demo");
+  const nora = current.members.find(
+    (member) => member.status === "active" && !member.orientationComplete,
+  );
+  assert.ok(nora);
   nora.signoffs.push("printer");
   const result = evaluateBooking(
     current,
     request({
       memberId: nora.id,
-      machineId: "printer",
+      machineId: "printer-a",
       laserAttended: false,
       laserMaterial: false,
     }),
@@ -227,4 +240,88 @@ test("known machine aliases and reversed names normalize", () => {
   assert.equal(normalizeMachine("3D printers"), "printer");
   assert.equal(normalizeMachine("TS"), "table-saw");
   assert.equal(normalizeName("Singh, Vince"), "vince singh");
+});
+
+test("three supplied identity fields match the correct practice member", async () => {
+  const member = await findMemberByIdentity(seed.members, {
+    name: "Jen Akerley",
+    memberNumber: "1088",
+    email: "JEN.AKERLEY21@EXAMPLE.COM",
+  });
+  assert.equal(member?.id, JEN);
+
+  const wrongEmail = await findMemberByIdentity(seed.members, {
+    name: "Jen Akerley",
+    memberNumber: "1088",
+    email: "wrong@example.com",
+  });
+  assert.equal(wrongEmail, null);
+});
+
+test("lapsed member is blocked even with a machine sign-off", () => {
+  const current = state();
+  const hiro = current.members.find((member) => member.name === "Hiro LeBlanc");
+  assert.ok(hiro);
+  const result = evaluateBooking(
+    current,
+    request({
+      memberId: hiro.id,
+      machineId: "table-saw",
+      laserAttended: false,
+      laserMaterial: false,
+    }),
+  );
+  assert.ok(issueCodes(result).includes("membership_inactive"));
+});
+
+test("waitlisted member receives their recorded training next step", () => {
+  const current = state();
+  const rosa = current.members.find((member) => member.name === "Rosa Boutilier");
+  assert.ok(rosa);
+  const result = evaluateBooking(
+    current,
+    request({
+      memberId: rosa.id,
+      laserAttended: true,
+      laserMaterial: true,
+    }),
+  );
+  const signoffIssue = result.issues.find((item) => item.code === "signoff_required");
+  assert.match(signoffIssue.nextStep, /already on Theo's.*waitlist/i);
+});
+
+test("current whiteboard booking blocks the same machine and time", () => {
+  const result = evaluateBooking(
+    state(),
+    request({
+      date: "2026-11-28",
+      startTime: "10:30",
+      durationMinutes: 60,
+    }),
+  );
+  assert.ok(issueCodes(result).includes("machine_conflict"));
+});
+
+test("printer A and printer B are separate bookable assets", () => {
+  const current = state();
+  const result = evaluateBooking(
+    current,
+    request({
+      machineId: "printer-b",
+      date: "2026-11-26",
+      startTime: "17:00",
+      memberId: JEN,
+      laserAttended: false,
+      laserMaterial: false,
+    }),
+  );
+  assert.equal(result.allowed, true);
+});
+
+test("practice dataset is complete and excludes raw identity fields", () => {
+  assert.equal(seed.members.length, 156);
+  assert.equal(seed.signoffHistory.length, 236);
+  assert.equal(seed.bookings.filter((booking) => booking.locked).length, 14);
+  assert.ok(seed.members.every((member) => !("email" in member)));
+  assert.ok(seed.members.every((member) => !("memberNumber" in member)));
 });

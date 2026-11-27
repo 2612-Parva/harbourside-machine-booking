@@ -8,11 +8,7 @@ A test-only, mobile-first booking tool for the Sprint 6 live user test.
 
 ## Target
 
-Handle 3 of 3 member tasks correctly from one public link, with the tester receiving no spoken help:
-
-1. A trained adult completes a normal booking.
-2. An untrained adult is blocked and receives the correct training next step.
-3. A trained adult booking the laser after 6 PM must choose an eligible signed-off buddy.
+Handle 3 of 3 unknown real-member tasks correctly from one public link, with the tester receiving no spoken help. Each member enters the supplied name, member number and email without a password or inbox check. The tool then applies that matched practice record at the requested time.
 
 A safe block counts as handled correctly. The tool must never create a booking that breaks the configured rules.
 
@@ -46,23 +42,34 @@ node --test harbourside-booking/tests/*.test.mjs
 
 The tests cover approved and blocked bookings, the after-6 PM buddy rule, self-selection, overlapping buddy bookings, youth rules, daily limits, machine conflicts, orientation, maintenance, aliases, changed CSV columns, unsafe signers, and the supplied typed binder.
 
-## Demo profiles
+The current suite contains **26 automated tests**.
 
-The member page begins with three invented profiles:
+## Friday practice records
 
-- **Jen Akerley:** adult, orientation complete, signed off on the laser and 3D printer.
-- **Maya Thomas:** adult, orientation complete, no machine sign-offs.
-- **Jordan Lee:** adult, orientation complete, signed off on the laser.
+The generated dataset combines all seven supplied sources:
 
-Marcus Chen is an eligible laser buddy. Other invented records cover youth, orientation, and staff edge cases.
+- 156 membership records;
+- 236 safely matched sign-offs from the typed and newer binder pages;
+- 31 training-waitlist rows;
+- 14 active bookings transcribed from this week's whiteboard;
+- the posted rules and incident evidence used for rule decisions.
 
-The names and sign-offs in the demo are test records. Do not replace them with real member information on the public site.
+Three ambiguous or incomplete sign-off rows remain in Needs check instead of being assigned to a member.
+
+Raw email addresses, phone numbers and member numbers are not included in the deployed dataset. The build stores a SHA-256 identity hash and the minimum derived rule fields. This is data minimisation for the permitted Friday practice test, not production authentication.
+
+To rebuild locally after reviewing the seven source files:
+
+```powershell
+npm run build:data
+```
 
 ## Rule decisions while sources conflict
 
 All configurable rules are in `src/config.js`.
 
 - Under-18 members are blocked from the laser, CNC router, and table saw.
+- Lapsed members are blocked.
 - Trained youth may book a 3D printer with parent supervision.
 - Laser training uses Walt's latest schedule: first Saturday, 10:00 AM, four people.
 - Table-saw training is on the second Saturday.
@@ -71,12 +78,13 @@ All configurable rules are in `src/config.js`.
 - The buddy list excludes the current member and anyone with an overlapping booking.
 - Maximum booking time is two hours per member, machine, and day.
 - An unchecked booking is released after 15 minutes.
+- Printer A and Printer B have separate availability but share one printer sign-off.
 
 These are safe test decisions, not proof of board or insurance approval. Update the configuration if Rishabh confirms different official rules.
 
 ## Dynamic data handling
 
-The member rules are not hardcoded to three expected outcomes. The rules engine evaluates the selected member, machine, date, time, duration, existing bookings, age, orientation, sign-offs, buddy, safety confirmations, and machine availability.
+The member rules are not hardcoded to three expected outcomes. The tool matches all three supplied identity fields, then evaluates membership status, machine, date, time, duration, current whiteboard bookings, age category, orientation, sign-offs, waitlist, buddy, safety confirmations, and machine availability.
 
 The separate staff page supports:
 
@@ -99,36 +107,39 @@ The handwritten image is not automatically read. Theo can enter those cards thro
 
 The test uses browser `localStorage`.
 
-It stores:
+The browser stores:
 
-- invented member profiles;
-- invented or locally imported sign-offs;
+- the derived Friday practice dataset;
+- locally imported practice sign-offs;
 - test bookings;
 - test check-ins;
-- test activity evidence.
+- test activity and task-duration evidence.
 
-Nothing is sent to a server. Data entered on one device does not appear on another device. This is suitable for the bounded one-device test, not a production booking system.
+Raw identity fields are matched in memory and are not saved. Nothing entered is sent to a booking server. Data entered on one device does not appear on another device. This is suitable for the bounded one-device test, not a production booking system.
 
-Use **Clear demo data** before the live test. The staff page can export the local evidence as JSON.
+Use **Reset Friday test** before sharing the link. The staff page can export the local evidence as JSON.
 
 ## What the tool can do
 
-- Check orientation, age, sign-off, booking limits, conflicts, and machine status.
+- Match name, member number and email against the approved practice records.
+- Check active membership, orientation, youth status, sign-off, waitlist, booking limits, current bookings and machine status.
 - Require an eligible buddy for a laser booking that overlaps time after 6 PM.
 - Prevent a member from selecting themselves as a buddy.
 - Show clear reasons and next steps for blocked requests.
 - Record check-in, cancellation, and a clearly labelled late-release simulation.
 - Keep the three member tasks on one device and one link.
+- Record how long each handled task took and start the next member without losing valid bookings.
 
 ## What it cannot do
 
-- Prove a person's identity.
+- Securely prove a person's identity.
 - Physically stop someone using a machine.
 - Prove that a buddy is standing beside the laser.
 - Replace Walt's training judgement.
 - Verify board or insurance approval.
 - Securely store real member information.
 - Synchronise bookings between devices.
+- Enforce workshop opening hours because no official hours were supplied.
 - guarantee that incidents will decrease.
 
 ## Public deployment
@@ -139,7 +150,7 @@ Before sharing the link:
 
 1. Run all automated tests.
 2. Run all three member flows on a phone-sized screen.
-3. Clear demo data.
+3. Reset Friday test data.
 4. Confirm the page opens without login or setup.
 5. Confirm no private files, credentials, or real member records are published.
 6. Freeze the deployed version before the live test.
@@ -149,12 +160,15 @@ Before sharing the link:
 - `index.html` — member live-test flow.
 - `staff.html` — separate staff and import tools.
 - `src/config.js` — rules and machine configuration.
-- `src/data.js` — invented default data.
+- `src/data.js` — initial practice state.
+- `src/practice-data.js` — generated, minimised Friday practice records.
+- `src/identity.js` — three-field normalisation and hash matching.
 - `src/rules.js` — pure booking rules engine.
 - `src/importer.js` — changed CSV parser and validator.
 - `src/storage.js` — local browser storage.
 - `src/app.js` — member interface.
 - `src/staff.js` — staff interface.
 - `tests/` — automated rules and import tests.
+- `scripts/` — reviewed source transcriptions and the practice-data build.
 - `privacy-note.md` — board-style one-page data note.
 - `live-test-checklist.md` — pre-demo checks and expected outcomes.

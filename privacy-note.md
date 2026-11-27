@@ -1,38 +1,38 @@
-# Harbourside Machine Booking: one-page test data note
+# Harbourside Machine Booking: Friday practice-data note
 
 ## Status
 
-This is a test-only booking tool. It is not approved for real Harbourside member data or production use.
+This is a test-only booking tool. The Friday instructions permit Harbourside's supplied practice records. It is not approved for production or other real member data.
 
 ## What is stored
 
-The public test contains invented:
+The generated public test contains the minimum derived practice fields needed for rule checks:
 
-- member names and ages;
-- orientation status;
-- machine sign-offs;
-- bookings;
-- buddy selections;
-- check-in and cancellation status;
-- decision and activity evidence.
+- member name, active/lapsed status and adult/youth category;
+- orientation status, machine sign-offs and training-waitlist entries;
+- current whiteboard bookings;
+- a one-way hash made from the supplied name, member number and email;
+- local test bookings, buddy selections, check-in status, timing and decision evidence.
 
-The separate staff test page can import a sign-off CSV, but this must use supplied simulated-client or invented data only. Do not upload real member records to the public test.
+Raw email addresses, phone numbers and member numbers are not included in the generated website data or saved in local storage. The three identity fields entered on screen are matched in memory and are not written to the activity log. Browser autofill is controlled by the tester's browser.
+
+The staff page must use only the supplied practice records or invented data.
 
 ## Who can see it
 
-The test data is stored in the browser on the device using the site.
+The derived practice dataset is part of the public static site, so anyone with the link can download those derived fields. This is acceptable only for the supplied Friday practice records.
 
-Anyone using the same browser profile on that device may be able to see the local test data. Other devices cannot see it.
+New test bookings and activity evidence are stored in the browser on the device using the site. Anyone using the same browser profile may see that local state. Other devices do not receive those new bookings.
 
-There is no production login or staff access control. The profile chooser is only for the live test and does not prove identity.
+There is no production login or staff access control. Matching three supplied fields is a test step; it is not secure authentication.
 
 ## Where it lives
 
 The app files are static HTML, CSS, and JavaScript hosted on GitHub Pages.
 
-Bookings and imported test records are stored in browser `localStorage`. The app has no booking database, analytics service, advertising service, or external data API.
+Bookings and imported test records are stored in browser `localStorage`. The app has no shared booking database, analytics service, advertising service or external data API.
 
-The **Clear demo data** control removes the app's local test state from that browser and restores the invented defaults. Browser or device backups are outside this test and have not been assessed.
+The **Reset Friday test** control removes local test changes and restores the supplied practice defaults. Browser or device backups are outside this test and have not been assessed.
 
 ## Cost
 
@@ -45,7 +45,7 @@ This does not prove that a secure production system will cost $0. Production wou
 For the test:
 
 - Walt may continue writing sign-offs on paper cards.
-- Theo can use the staff test form to record a card.
+- Theo can use the staff test form to record a card in that browser.
 - Rules are kept in one configuration file.
 - A technical maintainer is still required to change or deploy code.
 
@@ -67,4 +67,4 @@ Before any real member data is connected, the board should approve:
 
 ## Important limits
 
-The tool controls only its own booking records. It cannot physically stop machine use, prove a buddy is present, or replace staff supervision.
+The tool controls only its own browser records. It cannot securely prove identity, synchronise devices, physically stop machine use, prove a buddy is present, enforce unknown opening hours or replace staff supervision.

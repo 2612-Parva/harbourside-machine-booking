@@ -29,6 +29,15 @@ export function normalizeTrainer(value) {
 }
 
 export function getMachine(machineId) {
+  if (machineId === "printer") {
+    return {
+      id: "printer",
+      name: "3D printers",
+      signoffId: "printer",
+      largeMachine: false,
+      trainer: "Theo or Walt",
+    };
+  }
   return MACHINES.find((machine) => machine.id === machineId) ?? null;
 }
 
@@ -63,7 +72,17 @@ export function isActiveBooking(booking) {
 }
 
 export function hasSignoff(member, machineId) {
-  return Array.isArray(member?.signoffs) && member.signoffs.includes(machineId);
+  const machine = getMachine(machineId);
+  const signoffId = machine?.signoffId ?? machineId;
+  return Array.isArray(member?.signoffs) && member.signoffs.includes(signoffId);
+}
+
+function memberMatchesBooking(booking, memberId) {
+  return (
+    booking.memberId === memberId ||
+    (Array.isArray(booking.possibleMemberIds) &&
+      booking.possibleMemberIds.includes(memberId))
+  );
 }
 
 function activeOverlaps(bookings, request, predicate) {
@@ -84,7 +103,11 @@ function activeOverlaps(bookings, request, predicate) {
 export function eligibleLaserBuddies(state, request, memberId) {
   return state.members.filter((candidate) => {
     if (candidate.id === memberId) return false;
-    if (!candidate.orientationComplete || candidate.age == null || candidate.age < 18) {
+    if (
+      candidate.status !== "active" ||
+      !candidate.orientationComplete ||
+      candidate.isYouth !== false
+    ) {
       return false;
     }
     if (!hasSignoff(candidate, "laser")) return false;
@@ -92,15 +115,25 @@ export function eligibleLaserBuddies(state, request, memberId) {
     return !activeOverlaps(
       state.bookings,
       request,
-      (booking) => booking.memberId === candidate.id,
+      (booking) => memberMatchesBooking(booking, candidate.id),
     );
   });
 }
 
-export function trainingNextStep(machineId, date) {
+export function trainingNextStep(machineId, date, member = null) {
   const month = Number(String(date).split("-")[1]);
   const machine = getMachine(machineId);
   if (!machine) return "Ask staff to confirm the machine and training route.";
+  const signoffId = machine.signoffId ?? machine.id;
+
+  const waiting = member?.waitlist?.find(
+    (item) => item.machineId === signoffId,
+  );
+  if (waiting) {
+    return `You are already on Theo's ${machine.name} training waitlist${
+      waiting.dateAdded ? ` since ${waiting.dateAdded}` : ""
+    }. Ask Theo for your position before making another request.`;
+  }
 
   if (
     machine.largeMachine &&
@@ -109,7 +142,7 @@ export function trainingNextStep(machineId, date) {
     return "Large-machine training is closed from January through March. Ask Theo to record your request for the next available session.";
   }
 
-  return `Training: ${RULES.training[machineId]}.`;
+  return `Training: ${RULES.training[signoffId]}. Ask Theo to add you to the waitlist.`;
 }
 
 function issue(code, message, nextStep = "") {
@@ -129,6 +162,16 @@ export function evaluateBooking(state, request) {
   }
   if (!member || !machine) {
     return { allowed: false, issues, requiresBuddy: false, eligibleBuddies: [] };
+  }
+
+  if (member.status !== "active") {
+    issues.push(
+      issue(
+        "membership_inactive",
+        "This membership is not active.",
+        "Ask Hannah to confirm the membership record before booking.",
+      ),
+    );
   }
 
   const availability = state.machines?.[machine.id];
@@ -152,7 +195,18 @@ export function evaluateBooking(state, request) {
     );
   }
 
-  if (machine.largeMachine && member.age == null) {
+  const adultConfirmed =
+    member.isYouth === false ||
+    ["adult", "family"].includes(String(member.membership ?? "").toLowerCase()) ||
+    (Number.isFinite(member.age) &&
+      member.age >= RULES.minimumAgeForLargeMachines);
+  const youthConfirmed =
+    member.isYouth === true ||
+    String(member.membership ?? "").toLowerCase() === "youth" ||
+    (Number.isFinite(member.age) &&
+      member.age < RULES.minimumAgeForLargeMachines);
+
+  if (machine.largeMachine && !adultConfirmed && !youthConfirmed) {
     issues.push(
       issue(
         "age_unknown",
@@ -162,7 +216,7 @@ export function evaluateBooking(state, request) {
     );
   } else if (
     machine.largeMachine &&
-    member.age < RULES.minimumAgeForLargeMachines
+    youthConfirmed
   ) {
     issues.push(
       issue(
@@ -178,15 +232,23 @@ export function evaluateBooking(state, request) {
       issue(
         "signoff_required",
         `${member.name} is not signed off on the ${machine.name}.`,
-        trainingNextStep(machine.id, request.date),
+        trainingNextStep(machine.id, request.date, member),
       ),
     );
   }
 
+  if (issues.length) {
+    return {
+      allowed: false,
+      issues,
+      requiresBuddy: false,
+      eligibleBuddies: [],
+    };
+  }
+
   if (
-    machine.id === "printer" &&
-    member.age != null &&
-    member.age < 18 &&
+    machine.signoffId === "printer" &&
+    youthConfirmed &&
     !request.parentPresent
   ) {
     issues.push(
@@ -216,7 +278,7 @@ export function evaluateBooking(state, request) {
     .filter(
       (booking) =>
         isActiveBooking(booking) &&
-        booking.memberId === member.id &&
+        memberMatchesBooking(booking, member.id) &&
         booking.machineId === machine.id &&
         booking.date === request.date,
     )
@@ -255,7 +317,7 @@ export function evaluateBooking(state, request) {
     activeOverlaps(
       state.bookings,
       request,
-      (booking) => booking.memberId === member.id,
+      (booking) => memberMatchesBooking(booking, member.id),
     )
   ) {
     issues.push(
