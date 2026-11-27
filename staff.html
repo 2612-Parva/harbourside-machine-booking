@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Local test tools for updating Harbourside demo sign-off records."
+    />
+    <title>Staff Test Tools · Harbourside</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Harbourside Makerspace</p>
+        <h1>Staff Test Tools</h1>
+      </div>
+      <a class="button button-secondary" href="./index.html">Member booking</a>
+    </header>
+
+    <main id="main" class="page-shell">
+      <section class="notice notice-warning">
+        <strong>Demo only.</strong>
+        This page has no real authentication. Use invented or supplied simulated-client data only.
+        Imported files remain in this browser.
+      </section>
+
+      <section class="panel staff-section" aria-labelledby="signoff-title">
+        <h2 id="signoff-title">Record one paper sign-off</h2>
+        <p class="muted">
+          This is the two-minute Tuesday flow for Theo. Theo records Walt's large-machine cards;
+          he does not approve those members himself.
+        </p>
+
+        <form id="signoff-form">
+          <div class="staff-grid">
+            <label>
+              Member
+              <select id="staff-member" required></select>
+            </label>
+            <label>
+              Machine
+              <select id="staff-machine" required></select>
+            </label>
+            <label>
+              Sign-off date
+              <input id="staff-date" type="date" required />
+            </label>
+            <label>
+              Trainer
+              <select id="staff-trainer" required></select>
+            </label>
+          </div>
+          <label>
+            Notes
+            <input id="staff-notes" type="text" maxlength="160" placeholder="Optional" />
+          </label>
+          <button class="button button-primary full-width" type="submit">
+            Save sign-off
+          </button>
+        </form>
+        <div id="signoff-result" class="result hidden" role="status"></div>
+      </section>
+
+      <section class="panel staff-section" aria-labelledby="import-title">
+        <h2 id="import-title">Import a changed sign-off CSV</h2>
+        <p class="muted">
+          Headers may be reordered. Machine and trainer abbreviations are normalised. Unknown or
+          unsafe rows go to Needs check instead of being guessed.
+        </p>
+        <label>
+          Sign-off CSV
+          <input id="csv-file" type="file" accept=".csv,text/csv" />
+        </label>
+        <div class="booking-actions">
+          <button id="preview-import" class="button button-secondary" type="button">
+            Preview import
+          </button>
+          <button id="apply-import" class="button button-primary hidden" type="button">
+            Apply accepted rows
+          </button>
+        </div>
+        <div id="import-result" class="result hidden" role="status"></div>
+        <pre id="import-preview" class="import-preview hidden"></pre>
+      </section>
+
+      <section class="panel staff-section" aria-labelledby="machine-title">
+        <h2 id="machine-title">Machine availability</h2>
+        <p class="muted">An unavailable machine is blocked from member bookings.</p>
+        <div id="machine-controls" class="rules-list"></div>
+      </section>
+
+      <section class="panel staff-section" aria-labelledby="data-title">
+        <h2 id="data-title">Local demo data</h2>
+        <p id="data-summary" class="muted"></p>
+        <div class="booking-actions">
+          <button id="export-data" class="button button-secondary" type="button">
+            Export evidence JSON
+          </button>
+          <button id="reset-data" class="button button-danger" type="button">
+            Reset demo data
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/staff.js"></script>
+  </body>
+</html>
