@@ -35,7 +35,7 @@ jobs:
       - name: Add original version for comparison
         uses: actions/checkout@v4
         with:
-          ref: 15df6e5
+          ref: 15df6e53e9b6bee0061562fe3196b68a44e19d68
           path: first-version
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
