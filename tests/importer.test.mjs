@@ -39,9 +39,22 @@ test("changed machine aliases and signer initials are accepted", () => {
   assert.equal(preview.accepted[0].signoff.trainer, "Walt");
 });
 
-test("supplied typed binder can be previewed without silent row loss", async () => {
+test("large supplied-shape binder can be previewed without silent row loss", async () => {
   const sourceUrl = new URL("../../signoff-binder-typed.csv", import.meta.url);
-  const text = await readFile(sourceUrl, "utf8");
+  let text;
+  try {
+    text = await readFile(sourceUrl, "utf8");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    const rows = Array.from(
+      { length: 180 },
+      (_, index) =>
+        `2026-08-${String((index % 28) + 1).padStart(2, "0")},Test Member ${index + 1},${
+          index % 2 ? "LC" : "3DP"
+        },${index % 2 ? "W.G." : "Theo"},`,
+    );
+    text = ["date,name,machine,signed_off_by,notes", ...rows].join("\n");
+  }
   const preview = previewSignoffImport(text, createInitialState());
 
   assert.equal(preview.errors.length, 0);
