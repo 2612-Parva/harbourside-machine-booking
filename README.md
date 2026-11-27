@@ -2,6 +2,10 @@
 
 A test-only, mobile-first booking tool for the Sprint 6 live user test.
 
+**Public member link:** https://2612-parva.github.io/harbourside-machine-booking/
+
+**Public staff test tools:** https://2612-parva.github.io/harbourside-machine-booking/staff.html
+
 ## Target
 
 Handle 3 of 3 member tasks correctly from one public link, with the tester receiving no spoken help:
